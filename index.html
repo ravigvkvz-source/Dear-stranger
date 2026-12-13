@@ -1,234 +1,110 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dear Stranger</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6ead7">
+<title>Dear Stranger — A little day with Punch</title>
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;
- min-height:100vh;
- background:radial-gradient(circle,#fffaf0,#e8d7bd);
- color:#49382c;
- font-family:Georgia,serif;
- display:grid;
- place-items:center;
- text-align:center;
- padding:25px;
-}
-main{width:100%;max-width:480px}
-.brand{
- letter-spacing:5px;
- font-size:12px;
- color:#806b59;
-}
-.envelope{
- position:relative;
- width:210px;
- height:140px;
- margin:70px auto 30px;
- background:#c9a38b;
- border-radius:5px;
- box-shadow:0 12px 30px #684b3930;
- cursor:pointer;
-}
-.letter{
- position:absolute;
- width:170px;
- height:115px;
- left:20px;
- top:-15px;
- background:#fffaf0;
- border:1px solid #d5bda4;
- padding:15px;
- color:#a6584e;
- font-style:italic;
- transition:transform .8s;
-}
-.open .letter{
- transform:translateY(-45px) rotate(-5deg);
-}
-.front{
- position:absolute;
- inset:0;
- background:#e3c5aa;
- clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);
-}
-.bottom{
- position:absolute;
- inset:0;
- background:#ecd3ba;
- clip-path:polygon(0 100%,50% 40%,100% 100%);
-}
-.seal{
- position:absolute;
- left:85px;
- top:55px;
- width:40px;
- height:40px;
- border-radius:50%;
- background:#a6584e;
- color:#fff2df;
- display:grid;
- place-items:center;
- font-size:23px;
-}
-h1{
- font-size:clamp(28px,6vw,38px);
- font-weight:normal;
- line-height:1.3;
-}
-#message{
- font-size:20px;
- line-height:1.7;
- min-height:85px;
-}
-button{
- border:0;
- border-radius:40px;
- background:#60483b;
- color:#fff8ec;
- padding:16px 28px;
- font:16px Georgia,serif;
- cursor:pointer;
- box-shadow:0 5px 15px #60483b30;
-}
-button:active{transform:scale(.96)}
-.signature{
- font-style:italic;
- color:#806b59;
- margin-top:28px;
-}
-footer{
- border-top:1px solid #cdb9a3;
- margin-top:30px;
- padding-top:18px;
- font-size:12px;
- line-height:1.8;
-}
-.star{
- position:fixed;
- color:#b79558;
- pointer-events:none;
- animation:twinkle 3s infinite alternate;
-}
-@keyframes twinkle{
- from{opacity:.2;transform:translateY(0)}
- to{opacity:1;transform:translateY(-12px)}
-}
-@keyframes appear{
- from{opacity:0;transform:translateY(10px)}
- to{opacity:1;transform:translateY(0)}
-}
-.fade{animation:appear .8s ease}
-@media(prefers-reduced-motion:reduce){
- *{animation:none!important;transition:none!important}
-}
+:root{--ink:#343b36;--muted:#686b5e;--paper:#fffaf0;--green:#3b6155;--line:#d8d2bb;--peach:#e8a98d;--gold:#eac377}
+*{box-sizing:border-box}body{margin:0;background:#e5eadb;color:var(--ink);font-family:Georgia,'Times New Roman',serif;min-height:100vh;min-height:100svh;display:flex;justify-content:center;align-items:flex-start;padding:20px 12px 36px}button{font:inherit;cursor:pointer;color:inherit}button:focus-visible{outline:3px solid #b16b48;outline-offset:3px}button:active{transform:scale(.98)}.page{width:min(100%,460px);background:var(--paper);border:1px solid #c8c8ad;border-radius:22px;box-shadow:0 16px 50px #5b6d5430;overflow:hidden;position:relative}.top{padding:20px 23px 11px;display:flex;align-items:center;justify-content:space-between;gap:10px}.brand{font:bold 10px system-ui,sans-serif;letter-spacing:3px;color:var(--green)}.chapter{font:10px system-ui,sans-serif;color:var(--muted);letter-spacing:1px;white-space:nowrap}.progress{display:flex;gap:5px;padding:0 23px 14px}.progress i{height:3px;border-radius:4px;background:#e5e1d3;flex:1;transition:background .3s}.progress i.on{background:#74917e}.scene{margin:0 15px;position:relative;overflow:hidden;border:1px solid #787e69;border-radius:13px 13px 4px 4px;background:#c3dce0;isolation:isolate}.scene svg{display:block;width:100%;height:auto}.scene .tag{position:absolute;left:10px;top:10px;background:#fffaf0e8;padding:6px 9px;border:1px solid #758173;border-radius:3px;font:9px system-ui,sans-serif;letter-spacing:1px;color:#4d6356}.cloud{animation:drift 13s ease-in-out infinite alternate}.cloud.c2{animation-duration:19s;animation-delay:-8s}.leaf{animation:sway 4s ease-in-out infinite alternate;transform-origin:bottom center;transform-box:fill-box}.monkey{animation:bob 3.8s ease-in-out infinite;transform-origin:center;transform-box:fill-box}.eyes{animation:blink 6s infinite;transform-origin:center;transform-box:fill-box}.happyEyes,.sadEyes,.hugArms,.bananaGift,.flowerGift{display:none}.scene[data-pose=happy] .eyes,.scene[data-pose=hug] .eyes{display:none}.scene[data-pose=happy] .happyEyes,.scene[data-pose=hug] .happyEyes{display:block}.scene[data-pose=hug] .hugArms{display:block}.scene[data-pose=hug] .normalArms{display:none}.scene[data-pose=gift] .flowerGift,.scene[data-pose=game] .bananaGift{display:block}.scene[data-pose=happy] .monkey{animation:happy 1.2s ease-in-out 2}.scene[data-pose=hug] .monkey{animation:hug 1s ease-in-out 2}.petal{position:absolute;z-index:2;pointer-events:none;width:8px;height:12px;background:#f4b7a3;border-radius:80% 10% 80% 30%;opacity:0;animation:fall 9s linear infinite}.petal:nth-of-type(2){left:30%;animation-delay:-4s}.petal:nth-of-type(3){left:65%;animation-delay:-7s}.petal:nth-of-type(4){left:90%;animation-delay:-2s}.petal:nth-of-type(5){left:13%;animation-delay:-6s}.heart{position:absolute;z-index:4;bottom:20%;left:50%;font:24px Georgia;color:#d47a79;pointer-events:none;animation:heart 1.5s ease-out forwards}.story{padding:21px 23px 8px;min-height:210px}.label{font:bold 10px system-ui,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#8c694e;margin-bottom:10px}h1{font-size:clamp(25px,7vw,32px);line-height:1.12;letter-spacing:-.7px;font-weight:normal;margin:0 0 12px}p{font-size:16px;line-height:1.55;margin:0 0 10px}.sub{font-size:13px;color:var(--muted);font-style:italic}.choices{display:grid;gap:8px;margin-top:17px}.choice,.primary,.secondary{width:100%;text-align:left;border:1px solid #d4d3be;background:#fdf9ef;border-radius:10px;padding:12px 14px;font:500 14px system-ui,sans-serif;transition:background .2s,transform .2s;min-height:44px}.choice:hover,.secondary:hover{background:#f0ead7}.choice span{float:right;color:#78907f}.primary{background:var(--green);border-color:var(--green);color:#fffdf2;text-align:center;border-radius:28px;padding:13px 18px;letter-spacing:.2px}.primary:hover{background:#2e5046}.secondary{border:0;background:transparent;text-align:center;color:#526f60;font-size:12px;text-decoration:underline}.game{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:15px 0}.game button{border:1px solid #cbcbb0;background:#e5ead9;border-radius:12px;min-height:76px;font-size:26px}.game button:disabled{cursor:default;opacity:.8}.game button.winner{background:#f8e3a7}.gameMsg{min-height:24px;font-size:14px;color:var(--green)}.footer{margin:14px 23px 0;padding:13px 0 17px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--muted);font:10px system-ui,sans-serif}.footer button{border:0;background:none;color:#536f60;text-decoration:underline;font:11px system-ui,sans-serif;padding:5px}.fade{animation:reveal .4s ease both}.toast{font:12px system-ui,sans-serif;color:var(--green);margin-top:6px;min-height:15px}.noscript{padding:16px} @keyframes drift{to{transform:translateX(33px)}}@keyframes sway{to{transform:rotate(4deg)}}@keyframes bob{50%{transform:translateY(-3px)}}@keyframes blink{0%,43%,47%,100%{transform:scaleY(1)}45%{transform:scaleY(.08)}}@keyframes happy{50%{transform:translateY(-8px) rotate(-2deg)}}@keyframes hug{50%{transform:scale(1.04)}}@keyframes fall{0%{opacity:0;top:-5%;transform:translateX(-20px) rotate(0)}15%{opacity:.75}85%{opacity:.65}100%{opacity:0;top:100%;transform:translateX(40px) rotate(260deg)}}@keyframes heart{to{opacity:0;transform:translate(var(--dx),-155px) scale(1.4)}}@keyframes reveal{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.petal,.heart{display:none}}@media(min-width:700px){body{padding-top:35px}}@media(max-width:360px){.story{padding:17px}.top{padding:15px}.progress{padding:0 15px 10px}.scene{margin:0 10px}}
 </style>
 </head>
 <body>
-
-<span class="star" style="top:12%;left:12%">✦</span>
-<span class="star" style="top:20%;right:15%">✧</span>
-<span class="star" style="top:45%;left:7%">✧</span>
-<span class="star" style="top:65%;right:8%">✦</span>
-<span class="star" style="bottom:12%;left:20%">✦</span>
-<span class="star" style="bottom:8%;right:15%">✧</span>
-
-<main>
-<div class="brand">DEAR STRANGER</div>
-
-<div class="envelope" id="envelope" onclick="surprise()">
-<div class="letter">
-To you,<br>whoever you are.<br>♥
+<main class="page">
+<header class="top"><span class="brand">DEAR STRANGER</span><span class="chapter" id="chapter">EPISODE 01 / 07</span></header>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="scene" id="scene" data-pose="normal">
+<svg viewBox="0 0 420 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A little brown macaque holding an orange orangutan plushie in a sunny illustrated meadow">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#9ccbd7"/><stop offset="1" stop-color="#e4edda"/></linearGradient>
+ <linearGradient id="fur" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b19b76"/><stop offset=".55" stop-color="#8e775c"/><stop offset="1" stop-color="#655a46"/></linearGradient>
+ <linearGradient id="face" x2=".25" y2="1"><stop stop-color="#f3ccb1"/><stop offset="1" stop-color="#d9a28e"/></linearGradient>
+ <linearGradient id="plush" x2="1" y2="1"><stop stop-color="#e9a05e"/><stop offset="1" stop-color="#b96742"/></linearGradient>
+ <pattern id="tone" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".45" fill="#465b4d" opacity=".2"/></pattern>
+ <filter id="shadow"><feGaussianBlur stdDeviation="3"/></filter>
+</defs>
+<rect width="420" height="280" fill="url(#sky)"/><circle cx="340" cy="54" r="28" fill="#f9e6a6" opacity=".9"/>
+<g class="cloud" fill="#fffdf2" opacity=".86"><path d="M-35 65Q-12 40 12 52Q26 21 53 40Q79 30 90 52Q112 50 120 65Z"/><path d="M151 39Q165 24 180 30Q197 8 218 28Q239 21 254 39Z"/></g>
+<g class="cloud c2" fill="#fffdf2" opacity=".85"><path d="M287 105Q302 83 323 91Q339 66 360 87Q381 77 401 102L433 104V114H287Z"/></g>
+<path d="M0 158Q65 100 144 155Q240 107 316 150Q374 106 420 127V280H0Z" fill="#9dbba2"/><path d="M0 183Q108 145 190 185Q299 140 420 166V280H0Z" fill="#bed0a8"/><path d="M0 220Q112 192 220 220Q325 184 420 216V280H0Z" fill="#dce3b6"/><path d="M0 248Q116 218 220 246Q320 217 420 234V280H0Z" fill="#a9c092"/><rect y="220" width="420" height="60" fill="url(#tone)"/>
+<g stroke="#577b64" stroke-width="1.5" fill="none" stroke-linecap="round" class="leaf"><path d="M24 262Q18 227 29 203M29 236Q10 224 9 211M29 231Q42 210 50 210M385 267Q391 228 382 207M387 242Q405 224 413 226M388 237Q374 215 365 215"/></g>
+<g fill="#f6e9c4" stroke="#9a8658" stroke-width=".7"><circle cx="29" cy="202" r="5"/><circle cx="50" cy="210" r="4"/><circle cx="382" cy="207" r="5"/><circle cx="365" cy="215" r="4"/></g>
+<g fill="#fff8e7"><path d="M65 248l3-5 3 5-3 5Z M348 248l3-5 3 5-3 5Z M91 229l2-4 2 4-2 4Z M320 221l2-4 2 4-2 4Z"/></g>
+<ellipse cx="219" cy="250" rx="97" ry="10" fill="#54735c" opacity=".24" filter="url(#shadow)"/>
+<g class="monkey" stroke="#645747" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+ <!-- Round baby macaque, soft ink outlines and tufts -->
+ <path d="M151 152Q125 181 131 217Q143 246 186 244Q213 252 243 239Q259 222 248 185Q240 151 215 145Z" fill="url(#fur)"/>
+ <path d="M155 167Q157 205 182 227Q209 239 227 215Q237 191 220 161Z" fill="#c7b18e" stroke="none"/>
+ <path d="M144 220Q120 228 121 241Q132 252 155 244L171 234M221 237Q237 255 258 245Q270 232 242 220" fill="#8e775d"/>
+ <path d="M129 238l9 3m-3-8 11 4m104 1-10 4m5-10-11 6" fill="none" opacity=".8"/>
+ <ellipse cx="127" cy="116" rx="20" ry="23" fill="#977c63"/><ellipse cx="128" cy="117" rx="12" ry="14" fill="#d5a38f"/><ellipse cx="244" cy="116" rx="19" ry="23" fill="#977c63"/><ellipse cx="243" cy="116" rx="11" ry="14" fill="#d5a38f"/>
+ <path d="M130 122Q116 92 138 70L132 71Q145 53 161 55L158 47L174 52L185 43L191 52L204 45L204 54Q225 53 239 71L233 70Q257 93 241 125Q235 154 208 163Q178 174 152 154Q137 145 130 122Z" fill="url(#fur)"/>
+ <path d="M141 112Q137 86 156 77Q174 67 186 91Q197 69 217 77Q235 85 231 110Q235 132 217 148Q185 165 158 148Q137 136 141 112Z" fill="url(#face)" stroke="#a9816c"/>
+ <path d="M145 108Q149 95 162 94Q173 95 178 102M195 102Q205 93 216 97Q223 99 226 107" fill="none" stroke="#8b6457"/>
+ <g class="eyes" fill="#332c29" stroke="none"><ellipse cx="162" cy="112" rx="7.4" ry="9.6"/><ellipse cx="211" cy="112" rx="7.4" ry="9.6"/><g fill="#fff9e9"><circle cx="164" cy="109" r="2.5"/><circle cx="213" cy="109" r="2.5"/><circle cx="159" cy="116" r="1"/><circle cx="208" cy="116" r="1"/></g></g>
+ <g class="happyEyes" stroke="#55443a" stroke-width="2.8" fill="none"><path d="M153 113Q162 101 172 113M201 113Q211 101 221 113"/></g>
+ <ellipse cx="151" cy="128" rx="10" ry="5" fill="#da8e84" stroke="none" opacity=".75"/><ellipse cx="221" cy="128" rx="10" ry="5" fill="#da8e84" stroke="none" opacity=".75"/>
+ <path d="M176 126Q186 120 196 126L192 132Q186 135 180 132Z" fill="#9a665d" stroke="#89594f"/><path d="M186 134v4m-10 2q10 10 20 0" fill="none" stroke="#86584e" stroke-width="1.8"/>
+ <g fill="none" stroke="#d8c5a4" opacity=".7"><path d="M145 74l8-7m-11 18 5-7m78-4-8-7m13 19-4-7M146 152l7 9m77-11-6 9m-80 15-7 15"/></g>
+ <!-- Plush orangutan -->
+ <g transform="translate(221 156) rotate(12)">
+ <path d="M9 27Q-17 35-24 61Q-25 70-17 71Q-11 67 1 48M47 28Q73 33 76 57Q79 70 68 70Q61 65 53 46" fill="url(#plush)" stroke="#a46745"/>
+ <ellipse cx="28" cy="48" rx="29" ry="34" fill="url(#plush)" stroke="#a46745"/><ellipse cx="28" cy="50" rx="17" ry="22" fill="#e8b982" stroke="none"/>
+ <ellipse cx="12" cy="78" rx="13" ry="9" fill="#b97149"/><ellipse cx="44" cy="78" rx="13" ry="9" fill="#b97149"/>
+ <path d="M0 19Q-4 1 12-5L15-11L23-7L31-12L35-7Q56-8 58 15Q58 36 28 37Q4 35 0 19Z" fill="url(#plush)" stroke="#a46745"/>
+ <path d="M8 15Q8 5 18 5Q24 5 28 11Q35 2 45 6Q52 13 48 24Q28 37 10 24Z" fill="#ead1ae" stroke="#b88c69"/><g fill="#44382c" stroke="none"><circle cx="19" cy="16" r="2.5"/><circle cx="39" cy="16" r="2.5"/><ellipse cx="29" cy="23" rx="4" ry="2.5"/></g><path d="M23 28Q29 32 35 28" fill="none" stroke="#8a6652"/>
+ <path d="M28 40v25" stroke="#b77c57" stroke-dasharray="2 3" fill="none"/>
+ </g>
+ <g class="normalArms"><path d="M144 164Q128 169 133 189Q149 211 191 213Q204 210 199 202Q164 190 155 170Z" fill="url(#fur)"/><path d="M237 168Q260 171 258 191Q251 209 229 210Q217 208 224 199Q241 189 237 168Z" fill="url(#fur)"/><path d="M192 202l-5 7m8-5-4 7m35-10 7 4m-10-1 6 5" fill="none"/></g>
+ <g class="hugArms"><path d="M142 167Q119 175 133 195Q161 222 211 211Q220 207 210 199Q165 193 153 170Z" fill="url(#fur)"/><path d="M237 168Q268 173 262 194Q247 220 204 218Q194 212 204 204Q237 191 237 168Z" fill="url(#fur)"/></g>
+ <g class="flowerGift"><path d="M116 207Q94 178 84 155" stroke="#55755d" stroke-width="3" fill="none"/><path d="M95 177Q72 177 73 166Q88 165 95 177" fill="#9ab18a"/><g fill="#f2cc86" stroke="#b29157"><circle cx="82" cy="151" r="7"/><circle cx="89" cy="145" r="7"/><circle cx="97" cy="150" r="7"/><circle cx="93" cy="158" r="7"/><circle cx="85" cy="159" r="7"/><circle cx="90" cy="152" r="5" fill="#ac7853"/></g></g>
+ <g class="bananaGift"><path d="M104 196Q72 189 75 157L83 154Q87 178 113 177Q125 175 130 166L137 171Q130 197 104 196Z" fill="#f7d46c" stroke="#a58243"/><path d="M83 154l-3-5m57 22 4-4" stroke="#685b43"/></g>
+</g>
+<g fill="#fff6cf" stroke="#b9ab73" stroke-width=".5"><path d="M114 54l2-7 2 7 7 2-7 2-2 7-2-7-7-2Z M274 77l2-5 2 5 5 2-5 2-2 5-2-5-5-2Z"/></g>
+</svg>
+<div class="tag" id="sceneTag">SOMEWHERE SOFT</div><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i>
 </div>
-<div class="front"></div>
-<div class="bottom"></div>
-<div class="seal">♥</div>
-</div>
-
-<h1 id="heading">
-Of all the people in the world, you found this.
-</h1>
-
-<p id="message" aria-live="polite">
-Perhaps a little happiness found you today.
-</p>
-
-<button id="button" onclick="surprise()">
-Open your little surprise ✧
-</button>
-
-<p class="signature">
-With love, someone, somewhere.
-</p>
-
-<footer>
-No catch. Just kindness.<br>
-If this made you smile, pass it on.
-</footer>
+<section class="story" id="story" aria-label="Your little adventure"></section>
+<noscript><p class="noscript">Hello, stranger. A little reminder: you deserve good things on ordinary days, too. Turn on JavaScript to play with Punch.</p></noscript>
+<footer class="footer"><span>no ads. no tracking. just kindness.</span><button id="restart" type="button">Start over</button></footer>
 </main>
-
 <script>
-const messages=[
-"I hope the next song you hear becomes your new favourite.",
-"No special occasion. You just deserve flowers sometimes. ❀",
-"Make someone smile today, and don't tell them why.",
-"Some of your favourite memories haven't happened yet.",
-"May something wonderful interrupt your ordinary day.",
-"I made this little corner of the internet hoping someone like you would find it.",
-"I hope you laugh so hard today that your stomach hurts.",
-"May your quiet wishes find their way to you.",
-"Consider this a virtual hug from a complete stranger.",
-"Someone might remember your smile for years.",
-"You are allowed to enjoy an ordinary day.",
-"Notice something beautiful on your way home.",
-"I hope your favourite food tastes extra good today.",
-"May today give you an unexpected reason to smile.",
-"Give someone a genuine compliment today.",
-"Imagine all the lovely people you are yet to meet.",
-"Take a moment to enjoy the sky.",
-"Here are some flowers, simply because you exist. ❀ ❀ ❀",
-"I hope life surprises you in the nicest possible way.",
-"Do something little that makes you happy today.",
-"Not every beautiful moment needs to be photographed.",
-"Why did the bicycle fall over? Because it was two-tired.",
-"Listen to a song that reminds you of your childhood.",
-"May your next chapter be softer, happier and kinder.",
-"Do something your future self will appreciate.",
-"Watch the sunset. It's a free masterpiece.",
-"Small acts of kindness make ordinary people extraordinary.",
-"Growing older doesn't mean you have to stop being playful.",
-"We may never meet, but I'm glad our paths crossed here.",
-"Wherever life takes you, I hope happiness finds you there."
+'use strict';
+const moods=[['Pretty wonderful!','Yay! Look at you having a lovely day.','Let’s keep that little sparkle going.'],['Just an ordinary day.','Ordinary days are secretly special.','A little surprise might make this one memorable.'],['A little exhausting.','Oh, human. Come sit with me.','You don’t have to do anything impressive right now.'],['Not my best day.','I’m sorry today was unkind to you.','You can borrow my plushie for a moment, if you like.'],['I don’t really know.','That’s perfectly okay.','Feelings don’t always need a name. We can just hang out.']];
+const motivation=[
+'Even bananas take time to ripen. Be patient with yourself, human.', 'You don’t have to do everything today. One little thing is enough.', 'Look at you, figuring out life for the very first time.', 'Your pace is your pace. Even turtles get places.', 'A small step still counts. Especially on a difficult day.', 'Rest is part of growing, too. Ask any sleepy monkey.', 'You can start again without apologising to the calendar.', 'A bad chapter doesn’t decide the whole story.', 'You deserve little joys, even when your to-do list is unfinished.', 'Some of your favourite days are still waiting to happen.', 'You’re allowed to be a beginner at something you love.', 'A tiny bit of courage is still courage.', 'It’s okay to need a little help along the way.', 'You don’t have to earn a peaceful afternoon.', 'Let tomorrow be tomorrow. You can enjoy this moment.', 'You can be proud of yourself for simply trying.', 'A flower doesn’t rush to bloom. Neither must you.', 'You’re not a machine. Snack breaks are important.', 'You can change your mind and still be moving forward.', 'Some days, showing up is a pretty big thing.', 'Make room for the things that make you laugh.', 'One small kindness can make an ordinary day beautiful.', 'You can take life one banana at a time.', 'I hope you notice how far you’ve come, not just how far is left.', 'There is no deadline for becoming the person you want to be.'
 ];
-
-let remaining=[];
-let last="";
-
-function surprise(){
- if(!remaining.length){
-  remaining=[...messages];
- }
- let choices=remaining.filter(m=>m!==last);
- if(!choices.length) choices=remaining;
- let text=choices[Math.floor(Math.random()*choices.length)];
- remaining.splice(remaining.indexOf(text),1);
- last=text;
-
- document.getElementById("envelope").classList.add("open");
- document.getElementById("heading").textContent="This one's for you.";
-
- const message=document.getElementById("message");
- message.classList.remove("fade");
- void message.offsetWidth;
- message.textContent=text;
- message.classList.add("fade");
-
- document.getElementById("button").textContent="Another little joy ✧";
+const wishes=[
+'I hope your next song becomes your new favourite.', 'May your favourite snack taste extra good today.', 'I hope something makes you laugh all the way home.', 'May you find a little patch of sunshine when you need it.', 'I hope your pillow is cool and your dreams are sweet.', 'May your next cup of tea arrive at exactly the right moment.', 'I hope someone remembers a tiny detail about you.', 'May your next ordinary walk have an extraordinary sky.', 'I hope you meet someone who makes conversations easy.', 'May you find a flower growing somewhere unexpected.', 'I hope you get a seat by the window.', 'May your next favourite memory surprise you.', 'I hope you have time for something that is just for fun.', 'May the rain wait until you are safely home.', 'I hope you find something you thought you had lost.', 'May you laugh at a joke so silly you can’t explain it.', 'I hope the next page of your book is a good one.', 'May you get a perfectly ripe mango.', 'I hope you make a little time for the sky.', 'May your day include a moment of quiet happiness.', 'I hope you receive a sweet message out of nowhere.', 'May your next playlist have no skips.', 'I hope a little adventure finds you this week.', 'May you find something to look forward to.', 'I hope today leaves you with one tiny happy memory.'
+];
+const tasks=[
+['Find something yellow near you. Give it a ridiculous name.','I vote for Sir Banana the Third.'],['Draw a tiny smiley face on a spare piece of paper.','Congratulations, you made a new friend.'],['Send a friend a little message saying you’re glad you met them.','Secret kindness mission activated.'],['Look at the sky for ten seconds, if you can.','Clouds are very good at doing nothing.'],['Invent a very dramatic name for your water bottle.','Mine would be The Great Hydrator.'],['Think of one tiny thing that made you happy this week.','Tiny things count. Especially snacks.'],['Give yourself a little round of applause.','A standing ovation from the monkey department.'],['Choose an object nearby and imagine its secret superhero power.','My plushie has the power of naps.'],['Hum a little bit of a song you like.','No singing competition. I promise.'],['Compliment someone when you get the chance.','Goodness travels in very small packages.'],['Relax your shoulders, if that feels comfortable.','Even mighty monkeys need a break.'],['Make the silliest face you can, if you feel like it.','Your secret is safe with me.'],['Name three things you can see that have different colours.','Look at you collecting a tiny rainbow.'],['Save a song you would play on a happy day.','That is officially your theme song.'],['Find a shape that looks a little like a heart.','Heart detectives, assemble!'],['Think of a cute name for a cloud.','I call that one Mr. Fluffy.'],['Imagine your pet plushie running a business. What would it sell?','Mine sells very serious hugs.'],['Do a tiny happy dance, even just with your fingers.','The monkey dance committee approves.'],['Think of a kind sentence you’d say to a friend. Say it to yourself.','You count as a friend, too.'],['If you have a moment, listen for one pleasant sound.','The world has a secret soundtrack.'],['Pick a colour to be today’s lucky colour.','Very official. I have stamped the paperwork.'],['Make up a two-word title for today’s chapter.','Mine is Banana Business.'],['Share a favourite funny memory with someone, if you like.','Laughter makes excellent souvenirs.'],['Think of something small to look forward to tomorrow.','The anticipation is a little present.'],['Give yourself permission to enjoy one small thing today.','Signed, your extremely qualified monkey friend.']
+];
+const jokes=[
+['Why did the banana visit the doctor?','It wasn’t peeling well.'],['Why did the bicycle fall over?','It was two-tired.'],['What do clouds wear under their clothes?','Thunderwear.'],['Why did the cookie go to the doctor?','It felt crummy.'],['What do you call a bear with no teeth?','A gummy bear.'],['Why was the maths book sad?','It had too many problems.'],['What do you call a sleeping dinosaur?','A dino-snore.'],['Why did the banana put on sunscreen?','It didn’t want to peel.'],['What did one wall say to the other?','I’ll meet you at the corner.'],['Why don’t eggs tell jokes?','They’d crack each other up.'],['What is a cat’s favourite colour?','Purr-ple.'],['What do you call a funny mountain?','Hill-arious.'],['Why did the mushroom get invited to the party?','Because he was a fungi.'],['What do you call a magic dog?','A labracadabrador.'],['Why did the orange stop rolling?','It ran out of juice.'],['What do you call a fish wearing a bow tie?','Sofishticated.'],['Why did the teddy bear skip dessert?','It was already stuffed.'],['What did the ocean say to the beach?','Nothing. It just waved.'],['What do you call a snowman in summer?','A puddle.'],['Why did the computer go to the doctor?','It had a virus.'],['What is a tree’s favourite drink?','Root beer.'],['Why did the little monkey carry a notebook?','To write down its very important monkey business.'],['What is a cloud’s favourite snack?','Anything light and fluffy.'],['Why did the banana get promoted?','It had a-peel.'],['What do you call a happy monkey with a plushie?','Me. Obviously.']
+];
+let stage=0,mood=0,mo='',wish='',task=[],joke=[],revealed=false,banana=0,found=false,tried=new Set();let bags=new Map();
+const pick=(arr)=>{let bag=bags.get(arr);if(!bag||!bag.length)bag=[...arr];const i=Math.floor(Math.random()*bag.length);const v=bag.splice(i,1)[0];bags.set(arr,bag);return v};
+const story=document.getElementById('story'),scene=document.getElementById('scene');
+function button(text,fn,cls='primary'){const b=document.createElement('button');b.type='button';b.className=cls;b.textContent=text;b.addEventListener('click',fn);return b}
+function line(tag,text,cls){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e}
+function write(label,title,body,sub){story.append(line('div',label,'label'),line('h1',title));if(body)story.append(line('p',body));if(sub)story.append(line('p',sub,'sub'))}
+function choices(){const e=document.createElement('div');e.className='choices';story.append(e);return e}
+function next(){stage++;render();}
+function reset(){stage=0;mood=0;mo=pick(motivation);wish=pick(wishes);task=pick(tasks);joke=pick(jokes);revealed=false;banana=Math.floor(Math.random()*3);found=false;tried=new Set();render()}
+function hearts(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(let i=0;i<8;i++){const e=line('span','♡','heart');e.style.setProperty('--dx',((i-3.5)*28)+'px');e.style.animationDelay=i*.045+'s';e.setAttribute('aria-hidden','true');scene.append(e);setTimeout(()=>e.remove(),2100)}}
+function render(){document.getElementById('chapter').textContent=`EPISODE ${String(stage+1).padStart(2,'0')} / 07`;document.getElementById('progress').replaceChildren(...Array.from({length:7},(_,i)=>{const e=document.createElement('i');if(i<=stage)e.className='on';return e}));scene.dataset.pose=['normal',mood===0?'happy':'hug','gift','normal','happy','game','hug'][stage];document.getElementById('sceneTag').textContent=['AN UNEXPECTED ENCOUNTER','A LITTLE PAUSE','A GIFT FOR YOU','MONKEY BUSINESS','A VERY SERIOUS JOKE','THE BANANA QUEST','UNTIL NEXT TIME'][stage];story.replaceChildren();story.classList.remove('fade');void story.offsetWidth;story.classList.add('fade');
+if(stage===0){write('01 / Hello, human','Oh! A human!','I’m a little monkey, and this is my favourite plushie. I saved you a spot. How was your day?');const c=choices();moods.forEach((m,i)=>{const b=button(m[0],()=>{mood=i;next()},'choice');const s=line('span','›');s.setAttribute('aria-hidden','true');b.append(s);c.append(b)})}
+if(stage===1){write('02 / A little kindness',moods[mood][1],moods[mood][2],'Here’s a little hug, if you’d like one.');const c=choices();c.append(button('Accept a little hug ♡',()=>{hearts();next()}),button('Continue without a hug',next,'secondary'))}
+if(stage===2){write('03 / A pocket-sized gift','A little reminder.',mo,'Especially for you, human.');const c=choices();c.append(button('What’s next, Punch? →',next),button('Another little reminder',()=>{mo=pick(motivation);render()},'secondary'))}
+if(stage===3){write('04 / A tiny adventure','Your secret mission!',task[0],task[1]);const c=choices();c.append(button('Mission accomplished!',next),button('Give me a different mission',()=>{task=pick(tasks);render()},'secondary'),button('Skip for now',next,'secondary'))}
+if(stage===4){write('05 / Very serious monkey thoughts','I have a joke for you.',joke[0],revealed?joke[1]:'Wait for it…');const c=choices();if(!revealed)c.append(button('Tell me!',()=>{revealed=true;render();hearts()}));else c.append(button('You silly monkey →',next),button('One more joke',()=>{joke=pick(jokes);revealed=false;render()},'secondary'))}
+if(stage===5){write('06 / The banana quest','I hid a banana!','Can you find which little bush is hiding my snack?');const g=document.createElement('div');g.className='game';story.append(g);for(let i=0;i<3;i++){const b=button(tried.has(i)?i===banana?'🍌':'🌼':'🌿',()=>{tried.add(i);if(i===banana){found=true;hearts()}render()},'');b.setAttribute('aria-label',`Bush ${i+1}${tried.has(i)?i===banana?', banana found':', flower found':''}`);b.disabled=found||tried.has(i);if(found&&i===banana)b.className='winner';g.append(b)}story.append(line('p',found?'You found it! You are now an honorary monkey.':tried.size?'A flower! Try another bush.':'Pick any bush. No pressure.','gameMsg'));choices().append(button(found?'One last thing… →':'Skip the quest',next,found?'primary':'secondary'))}
+if(stage===6){write('07 / Until next time','I’m glad you came.',wish,'If this made you smile, pass a little happiness on to someone else.');const c=choices();c.append(button('Send a little kindness ↗',share),button('Visit Punch again',reset,'secondary'));const status=line('div','','toast');status.id='shareStatus';status.setAttribute('role','status');story.append(status)}
 }
+async function share(){const status=document.getElementById('shareStatus');const url='https://ravigvkvz-source.github.io/Dear-stranger/';try{if(navigator.share){await navigator.share({title:'Dear Stranger',text:'A little happiness for your day.',url});status.textContent=''}else if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(url);status.textContent='Link copied. Pass it on!'}else{status.textContent=url}}catch(e){if(e.name!=='AbortError')status.textContent=url}}
+document.getElementById('restart').addEventListener('click',reset);reset();
 </script>
 </body>
 </html>
