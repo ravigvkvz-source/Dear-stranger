@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dear Stranger</title>
+<style>
+body {
+  background: #111;
+  color: #eee5d5;
+  font-family: Georgia, serif;
+  text-align: center;
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+}
+main {
+  max-width: 480px;
+  padding: 30px;
+}
+small {
+  letter-spacing: 5px;
+  color: #999;
+}
+h1 {
+  font-size: 38px;
+  font-weight: normal;
+}
+button {
+  background: transparent;
+  color: #eee5d5;
+  border: 1px solid #eee5d5;
+  padding: 15px 25px;
+  font-size: 16px;
+  cursor: pointer;
+}
+p {
+  line-height: 1.8;
+}
+</style>
+</head>
+<body>
+<main>
+<small>DEAR STRANGER</small>
+<h1>You weren't meant to find this.</h1>
+<p id="message">But I'm glad you did.</p>
+<button onclick="surprise()">Open your surprise</button>
+<p><i>From someone, somewhere.</i></p>
+</main>
+<script>
+const messages = [
+"I hope something unexpectedly beautiful happens to you today.",
+"Some of your favourite memories are yet to happen.",
+"May you find happiness in unexpected places.",
+"Consider this a little good luck from a stranger.",
+"Go make someone smile today. Let happiness travel.",
+"May life surprise you in the nicest possible way.",
+"I hope you laugh so hard today that you forget what made you sad."
+];
+let last = -1;
+function surprise() {
+  let next;
+  do {
+    next = Math.floor(Math.random() * messages.length);
+  } while (next === last);
+  last = next;
+  document.getElementById("message").textContent = messages[next];
+  document.querySelector("button").textContent = "One more surprise";
+}
+</script>
+</body>
+</html>
