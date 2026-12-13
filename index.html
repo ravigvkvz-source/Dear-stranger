@@ -6,68 +6,228 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dear Stranger</title>
 <style>
-body {
-  background: #111;
-  color: #eee5d5;
-  font-family: Georgia, serif;
-  text-align: center;
-  min-height: 100vh;
-  margin: 0;
-  display: grid;
-  place-items: center;
+*{box-sizing:border-box}
+body{
+ margin:0;
+ min-height:100vh;
+ background:radial-gradient(circle,#fffaf0,#e8d7bd);
+ color:#49382c;
+ font-family:Georgia,serif;
+ display:grid;
+ place-items:center;
+ text-align:center;
+ padding:25px;
 }
-main {
-  max-width: 480px;
-  padding: 30px;
+main{width:100%;max-width:480px}
+.brand{
+ letter-spacing:5px;
+ font-size:12px;
+ color:#806b59;
 }
-small {
-  letter-spacing: 5px;
-  color: #999;
+.envelope{
+ position:relative;
+ width:210px;
+ height:140px;
+ margin:70px auto 30px;
+ background:#c9a38b;
+ border-radius:5px;
+ box-shadow:0 12px 30px #684b3930;
+ cursor:pointer;
 }
-h1 {
-  font-size: 38px;
-  font-weight: normal;
+.letter{
+ position:absolute;
+ width:170px;
+ height:115px;
+ left:20px;
+ top:-15px;
+ background:#fffaf0;
+ border:1px solid #d5bda4;
+ padding:15px;
+ color:#a6584e;
+ font-style:italic;
+ transition:transform .8s;
 }
-button {
-  background: transparent;
-  color: #eee5d5;
-  border: 1px solid #eee5d5;
-  padding: 15px 25px;
-  font-size: 16px;
-  cursor: pointer;
+.open .letter{
+ transform:translateY(-45px) rotate(-5deg);
 }
-p {
-  line-height: 1.8;
+.front{
+ position:absolute;
+ inset:0;
+ background:#e3c5aa;
+ clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);
+}
+.bottom{
+ position:absolute;
+ inset:0;
+ background:#ecd3ba;
+ clip-path:polygon(0 100%,50% 40%,100% 100%);
+}
+.seal{
+ position:absolute;
+ left:85px;
+ top:55px;
+ width:40px;
+ height:40px;
+ border-radius:50%;
+ background:#a6584e;
+ color:#fff2df;
+ display:grid;
+ place-items:center;
+ font-size:23px;
+}
+h1{
+ font-size:clamp(28px,6vw,38px);
+ font-weight:normal;
+ line-height:1.3;
+}
+#message{
+ font-size:20px;
+ line-height:1.7;
+ min-height:85px;
+}
+button{
+ border:0;
+ border-radius:40px;
+ background:#60483b;
+ color:#fff8ec;
+ padding:16px 28px;
+ font:16px Georgia,serif;
+ cursor:pointer;
+ box-shadow:0 5px 15px #60483b30;
+}
+button:active{transform:scale(.96)}
+.signature{
+ font-style:italic;
+ color:#806b59;
+ margin-top:28px;
+}
+footer{
+ border-top:1px solid #cdb9a3;
+ margin-top:30px;
+ padding-top:18px;
+ font-size:12px;
+ line-height:1.8;
+}
+.star{
+ position:fixed;
+ color:#b79558;
+ pointer-events:none;
+ animation:twinkle 3s infinite alternate;
+}
+@keyframes twinkle{
+ from{opacity:.2;transform:translateY(0)}
+ to{opacity:1;transform:translateY(-12px)}
+}
+@keyframes appear{
+ from{opacity:0;transform:translateY(10px)}
+ to{opacity:1;transform:translateY(0)}
+}
+.fade{animation:appear .8s ease}
+@media(prefers-reduced-motion:reduce){
+ *{animation:none!important;transition:none!important}
 }
 </style>
 </head>
 <body>
+
+<span class="star" style="top:12%;left:12%">✦</span>
+<span class="star" style="top:20%;right:15%">✧</span>
+<span class="star" style="top:45%;left:7%">✧</span>
+<span class="star" style="top:65%;right:8%">✦</span>
+<span class="star" style="bottom:12%;left:20%">✦</span>
+<span class="star" style="bottom:8%;right:15%">✧</span>
+
 <main>
-<small>DEAR STRANGER</small>
-<h1>You weren't meant to find this.</h1>
-<p id="message">But I'm glad you did.</p>
-<button onclick="surprise()">Open your surprise</button>
-<p><i>From someone, somewhere.</i></p>
+<div class="brand">DEAR STRANGER</div>
+
+<div class="envelope" id="envelope" onclick="surprise()">
+<div class="letter">
+To you,<br>whoever you are.<br>♥
+</div>
+<div class="front"></div>
+<div class="bottom"></div>
+<div class="seal">♥</div>
+</div>
+
+<h1 id="heading">
+Of all the people in the world, you found this.
+</h1>
+
+<p id="message" aria-live="polite">
+Perhaps a little happiness found you today.
+</p>
+
+<button id="button" onclick="surprise()">
+Open your little surprise ✧
+</button>
+
+<p class="signature">
+With love, someone, somewhere.
+</p>
+
+<footer>
+No catch. Just kindness.<br>
+If this made you smile, pass it on.
+</footer>
 </main>
+
 <script>
-const messages = [
-"I hope something unexpectedly beautiful happens to you today.",
-"Some of your favourite memories are yet to happen.",
-"May you find happiness in unexpected places.",
-"Consider this a little good luck from a stranger.",
-"Go make someone smile today. Let happiness travel.",
-"May life surprise you in the nicest possible way.",
-"I hope you laugh so hard today that you forget what made you sad."
+const messages=[
+"I hope the next song you hear becomes your new favourite.",
+"No special occasion. You just deserve flowers sometimes. ❀",
+"Make someone smile today, and don't tell them why.",
+"Some of your favourite memories haven't happened yet.",
+"May something wonderful interrupt your ordinary day.",
+"I made this little corner of the internet hoping someone like you would find it.",
+"I hope you laugh so hard today that your stomach hurts.",
+"May your quiet wishes find their way to you.",
+"Consider this a virtual hug from a complete stranger.",
+"Someone might remember your smile for years.",
+"You are allowed to enjoy an ordinary day.",
+"Notice something beautiful on your way home.",
+"I hope your favourite food tastes extra good today.",
+"May today give you an unexpected reason to smile.",
+"Give someone a genuine compliment today.",
+"Imagine all the lovely people you are yet to meet.",
+"Take a moment to enjoy the sky.",
+"Here are some flowers, simply because you exist. ❀ ❀ ❀",
+"I hope life surprises you in the nicest possible way.",
+"Do something little that makes you happy today.",
+"Not every beautiful moment needs to be photographed.",
+"Why did the bicycle fall over? Because it was two-tired.",
+"Listen to a song that reminds you of your childhood.",
+"May your next chapter be softer, happier and kinder.",
+"Do something your future self will appreciate.",
+"Watch the sunset. It's a free masterpiece.",
+"Small acts of kindness make ordinary people extraordinary.",
+"Growing older doesn't mean you have to stop being playful.",
+"We may never meet, but I'm glad our paths crossed here.",
+"Wherever life takes you, I hope happiness finds you there."
 ];
-let last = -1;
-function surprise() {
-  let next;
-  do {
-    next = Math.floor(Math.random() * messages.length);
-  } while (next === last);
-  last = next;
-  document.getElementById("message").textContent = messages[next];
-  document.querySelector("button").textContent = "One more surprise";
+
+let remaining=[];
+let last="";
+
+function surprise(){
+ if(!remaining.length){
+  remaining=[...messages];
+ }
+ let choices=remaining.filter(m=>m!==last);
+ if(!choices.length) choices=remaining;
+ let text=choices[Math.floor(Math.random()*choices.length)];
+ remaining.splice(remaining.indexOf(text),1);
+ last=text;
+
+ document.getElementById("envelope").classList.add("open");
+ document.getElementById("heading").textContent="This one's for you.";
+
+ const message=document.getElementById("message");
+ message.classList.remove("fade");
+ void message.offsetWidth;
+ message.textContent=text;
+ message.classList.add("fade");
+
+ document.getElementById("button").textContent="Another little joy ✧";
 }
 </script>
 </body>
